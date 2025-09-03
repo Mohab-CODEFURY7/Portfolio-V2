@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معي - Mohab-CODEFURY7</title>
+  <link rel="icon" type="image/jpg" href="title-logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ==================== RESET & BASE ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4e54c8;
+      --secondary: #00e5ff;
+      --dark: #23243a;
+      --light: #f5f7fa;
+      --accent: #8a2be2;
+      --gradient-primary: linear-gradient(120deg, var(--primary) 0%, var(--accent) 100%);
+      --gradient-secondary: linear-gradient(90deg, var(--secondary) 60%, var(--primary) 100%);
+      --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.2);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: var(--light);
+      min-height: 100vh;
+      direction: rtl;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ==================== CUSTOM CURSOR ==================== */
+    .cursor {
+      width: 30px;
+      height: 30px;
+      border: 2px solid var(--secondary);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      transition: var(--transition);
+    }
+
+    .cursor-follower {
+      width: 6px;
+      height: 6px;
+      background: var(--secondary);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: var(--transition);
+    }
+
+    /* ==================== HEADER & NAVIGATION ==================== */
+    header {
+      background: rgba(36, 51, 67, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-md);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+      list-style: none;
+      padding: 1rem 0;
+      margin: 0;
+    }
+
+    .nav-links li a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background: var(--gradient-secondary);
+      color: var(--dark);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(78, 84, 200, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: var(--gradient-secondary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 20px rgba(0, 229, 255, 0.2);
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    /* ==================== CONTACT SECTION ==================== */
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+
+    .contact-info {
+      background: rgba(36, 51, 67, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      border: 1px solid rgba(78, 84, 200, 0.2);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-info h2 {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      background: rgba(0, 229, 255, 0.1);
+      transform: translateY(-5px);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--dark);
+      flex-shrink: 0;
+    }
+
+    .contact-details h3 {
+      font-size: 1.3rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-details p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: white;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-form-container {
+      background: rgba(36, 51, 67, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      border: 1px solid rgba(78, 84, 200, 0.2);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-form-container h2 {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(78, 84, 200, 0.3);
+      border-radius: var(--radius-sm);
+      color: white;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: var(--gradient-secondary);
+      color: var(--dark);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--gradient-primary);
+      color: white;
+      margin-top: 4rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* ==================== RESPONSIVE DESIGN ==================== */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      
+      .nav-links li a {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+      
+      .hero {
+        padding: 4rem 1rem 2rem;
+      }
+      
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 0 1rem 2rem;
+      }
+      
+      .contact-info,
+      .contact-form-container {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .hero-sub {
+        font-size: 1rem;
+      }
+      
+      .contact-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .social-links {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <header>
+    <div class="nav-container">
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+          <li><a href="about.html"><i class="fas fa-user"></i> عني</a></li>
+          <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> تواصل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">تواصل معي</h1>
+      <p class="hero-sub">هل لديك أي استفسار أو تريد التعاون؟ تواصل معي الآن</p>
+    </section>
+    
+    <section class="contact-container">
+      <div class="contact-info">
+        <h2><i class="fas fa-info-circle"></i> معلومات التواصل</h2>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-details">
+            <h3>البريد الإلكتروني</h3>
+            <p>mohabM456@gmail.com</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div class="contact-details">
+            <h3>رقم الهاتف</h3>
+            <p>+20 123 456 7890</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-details">
+            <h3>العنوان</h3>
+            <p>القاهرة, مصر</p>
+          </div>
+        </div>
+        
+        <div class="social-links">
+          <a href="https://www.facebook.com/share/1CSF6fishx/" class="social-link">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          
+          </a>
+          <a href="https://www.instagram.com/m0hab.mohammed?igsh=MWN3eGNyNDNkeDRoOQ==" class="social-link">
+            <i class="fab fa-instagram"></i>
+          </a>
+          
+          </a>
+          <a href="https://github.com/Mohab-CODEFURY7" class="social-link">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="contact-form-container">
+        <h2><i class="fas fa-paper-plane"></i> أرسل رسالة</h2>
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">الاسم الكامل</label>
+            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">الموضوع</label>
+            <input type="text" id="subject" name="subject" required placeholder="موضوع الرسالة">
+          </div>
+          
+          <div class="form-group">
+            <label for="message">رسالتك</label>
+            <textarea id="message" name="message" required placeholder="اكتب رسالتك هنا..."></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> إرسال الرسالة
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    جميع الحقوق محفوظة &copy; 2025 | تصميم وبرمجة <span style="color: #00e5ff;">مهاب</span>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor-follower');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+
+    // Button hover effect
+    document.querySelectorAll('a, button, .contact-item').forEach(element => {
+      element.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        follower.style.transform = 'translate(-50%, -50%) scale(2)';
+      });
+      
+      element.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        follower.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+    });
+
+    // Form submission
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert("تم إرسال رسالتك بنجاح! سنقوم بالرد عليك في أقرب وقت ممكن.");
+        this.reset();
+      });
+    }
+  </script>
+</body>
+</html>
